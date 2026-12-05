@@ -7,6 +7,7 @@ PORTFELE = [
     ("sredni", "Średni", "2x, stop-loss 10%, min. 2 zgodnych", "#f59e0b"),
     ("zgoda5", "Zgoda 5", "1x, min. 5 z 10 zgodnych", "#10b981"),
     ("malo", "Mało", "0,5x, stop-loss 10%", "#a855f7"),
+    ("smart", "Smart", "1x, stop 15%, trend 72h + insiderzy (SEC)", "#06b6d4"),
 ]
 START = 1000.0
 

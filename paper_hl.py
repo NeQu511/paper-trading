@@ -108,6 +108,7 @@ def main():
     ap.add_argument("--lev", type=float, default=MAX_LEVERAGE, help="maks. laczna dzwignia")
     ap.add_argument("--stop", type=float, default=0.0, help="stop-loss od szczytu, np. 0.15 = 15%%")
     ap.add_argument("--min-agree", type=int, default=0, help="min. liczba traderow w tym samym kierunku")
+    ap.add_argument("--smart", action="store_true", help="filtr trendu + sygnaly insiderow (signals.py)")
     a = ap.parse_args()
     state_file = STATE if a.tag == "paper" else f"{a.tag}_state.json"
     if a.reset and os.path.exists(state_file):
@@ -138,6 +139,9 @@ def main():
         if a.min_agree:
             target = {c: v for c, v in target.items()
                       if v and sum(1 for d in agree[c] if d == (1 if v > 0 else -1)) >= a.min_agree}
+        if a.smart:
+            from signals import apply_smart
+            target = apply_smart(target, px)
     else:
         print("Portfel wstrzymany po stop-lossie do", time.strftime("%Y-%m-%d %H:%M", time.localtime(s["halt_until"])))
     gross = sum(abs(v) for v in target.values())
